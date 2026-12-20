@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" data-theme="forest">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UnME — Private, invite-only chat for Android</title>
+  <meta name="description" content="End-to-end encrypted, invite-only Android messaging with disappearing chats, private lockscreen alerts, and zero public directory." />
+  <meta name="theme-color" content="#0d100f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-Bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="UnME home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h9A2.5 2.5 0 0 1 18 5.5v6A2.5 2.5 0 0 1 15.5 14H10l-4 3.2V14H6.5A2.5 2.5 0 0 1 4 11.5v-6Z" fill="currentColor"/>
+            <path d="M19.5 8.5A1.5 1.5 0 0 1 21 10v5.5a2 2 0 0 1-2 2h-.5v2.6L15.4 17.5h-4a1.5 1.5 0 0 1-1.4-1h5.5a4 4 0 0 0 4-4v-4Z" fill="currentColor" opacity="0.62"/>
+          </svg>
+        </span>
+        <span class="brand-name">UnME</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#features">Privacy</a>
+        <a href="#screenshots">Screens</a>
+        <a href="#encryption">Encryption</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-dots" role="group" aria-label="Preview app theme">
+          <button type="button" class="theme-dot is-active" data-set-theme="forest" title="Forest theme" aria-label="Forest theme" aria-pressed="true"></button>
+          <button type="button" class="theme-dot" data-set-theme="midnight" title="Midnight theme" aria-label="Midnight theme" aria-pressed="false"></button>
+          <button type="button" class="theme-dot" data-set-theme="daylight" title="Daylight theme" aria-label="Daylight theme" aria-pressed="false"></button>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta" href="#install">Get APK</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="ambient ambient-a" aria-hidden="true"></div>
+      <div class="ambient ambient-b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Private chats.<br />Invite only.</h1>
+          <p class="hero-lead">
+            UnME is a quiet Android messenger for people you actually know. Messages are encrypted on your phone with X25519 and AES-256-GCM, vanish automatically, and never appear in a public directory.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">
+              <span>Download for Android</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#screenshots">Explore the app</a>
+          </div>
+          <p class="hero-meta">Android APK &middot; Free &middot; No ads or tracking &middot; Version 2.2</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-frame phone-hero">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen" data-slot="hero">
+              <img class="real-shot" src="assets/screenshots/login.jpg" alt="UnME Sign in screen on Android" />
+              <div class="shot-fallback hero-mockup">
+                <img class="mock-cover" src="assets/friends.png" alt="" />
+                <div class="mock-fade"></div>
+                <div class="mock-sheet">
+                  <div class="mock-brand">
+                    <span class="brand-mark brand-mark-sm"></span>
+                    <strong>UnME</strong>
+                  </div>
+                  <p class="mock-title">Back to your chats</p>
+                  <p class="mock-sub">End-to-end encrypted, invite-only messaging.</p>
+                  <div class="mock-toggle">
+                    <span class="is-on">Sign in</span>
+                    <span>Create account</span>
+                  </div>
+                  <div class="mock-field">Email address</div>
+                  <div class="mock-field">Password</div>
+                  <div class="mock-cta">Sign in &rarr;</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Privacy fundamentals -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built to stay out of sight</h2>
+          <p>Most chat apps turn your phone number, contacts, and message history into a searchable database. UnME removes the surface area from the start.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card pillar">
+            <div class="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Zero public directory</h3>
+            <p>Strangers cannot browse, search, or list users. Your email is never stored in Firestore profiles or shown to anyone.</p>
+          </article>
+
+          <article class="glass-card pillar">
+            <div class="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>On-device encryption</h3>
+            <p>Private X25519 keys stay strictly on your phone. Cloud Firestore only ever holds AES-256-GCM ciphertext.</p>
+          </article>
+
+          <article class="glass-card pillar">
+            <div class="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6l3 2"/><circle cx="12" cy="14" r="8"/></svg>
+            </div>
+            <h3>Disappearing by default</h3>
+            <p>Every message expires automatically within 24 hours, or vanishes right after reading with Burn mode turned on.</p>
+          </article>
+
+          <article class="glass-card pillar">
+            <div class="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <h3>Private lockscreen alerts</h3>
+            <p>Instant notifications say only &ldquo;New message&rdquo; or &ldquo;New friend request&rdquo;&mdash;never leaking names or message text.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Screenshot Gallery (drop-in ready for real screenshots) -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Inside the app</h2>
+          <p>Swipe through every screen&mdash;from signing in to private settings. Click the centered phone to view it up close.</p>
+        </div>
+
+        <div class="carousel" id="app-carousel" role="region" aria-roledescription="carousel" aria-label="App screenshots">
+          <button type="button" class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="Previous screen">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="shots-rail" id="shots-rail" tabindex="0">
+          <figure class="shot-item" role="group" aria-roledescription="slide" aria-label="1 of 6: Sign in">
+            <button type="button" class="shot-trigger" data-shot-open="0" aria-label="View Sign in screen">
+              <div class="phone-frame phone-sm">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="real-shot" src="assets/screenshots/login.jpg" alt="UnME Sign in screen" draggable="false" />
+                  <div class="shot-fallback ui-preview">
+                    <img class="mock-cover-sm" src="assets/friends.png" alt="" />
+                    <div class="mock-sheet-sm">
+                      <strong>Back to your chats</strong>
+                      <div class="mock-toggle-sm"><span class="is-on">Sign in</span><span>Sign up</span></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-pill-btn">Sign in</div>
+                      <div class="mock-pill-outline">Continue with Google</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <figcaption><strong>Sign in</strong><span>Email or Google Auth in one clean sheet.</span></figcaption>
+          </figure>
+
+          <figure class="shot-item" role="group" aria-roledescription="slide" aria-label="2 of 6: Create account">
+            <button type="button" class="shot-trigger" data-shot-open="1" aria-label="View Create account screen">
+              <div class="phone-frame phone-sm">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="real-shot" src="assets/screenshots/signup.jpg" alt="UnME Create account screen" draggable="false" />
+                  <div class="shot-fallback ui-preview">
+                    <img class="mock-cover-sm" src="assets/friends.png" alt="" />
+                    <div class="mock-sheet-sm">
+                      <strong>Join your friends</strong>
+                      <div class="mock-toggle-sm"><span>Sign in</span><span class="is-on">Create account</span></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-pill-btn">Create account</div>
+                      <div class="mock-pill-outline">Continue with Google</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <figcaption><strong>Create account</strong><span>Sign up, then claim a unique private handle.</span></figcaption>
+          </figure>
+
+          <figure class="shot-item is-active" role="group" aria-roledescription="slide" aria-label="3 of 6: Chats inbox">
+            <button type="button" class="shot-trigger" data-shot-open="2" aria-label="View Chats inbox screen">
+              <div class="phone-frame phone-sm">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="real-shot" src="assets/screenshots/homescreen.png" alt="UnME Chats inbox screen" draggable="false" />
+                  <div class="shot-fallback ui-preview ui-inbox">
+                    <div class="mock-inbox-top">
+                      <img src="assets/avatars/avatar_1.jpg" alt="" />
+                      <div class="mock-inbox-fade"></div>
+                      <span class="mock-inbox-name">arjun</span>
+                    </div>
+                    <div class="mock-search">Search chats and messages</div>
+                    <div class="mock-row"><img src="assets/avatars/avatar_2.jpg" alt="" /><div><b>meera</b><small>See you at 7!</small></div><span class="mock-badge">2</span></div>
+                    <div class="mock-row"><img src="assets/avatars/avatar_6.jpg" alt="" /><div><b>kiran</b><small>Sent you the code</small></div><span class="mock-time">18:40</span></div>
+                    <div class="mock-row"><img src="assets/avatars/avatar_4.jpg" alt="" /><div><b>ananya</b><small>Encrypted message</small></div><span class="mock-time">Yesterday</span></div>
+                    <div class="mock-nav-bar"><span class="is-on">Chats</span><span>Connect</span></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <figcaption><strong>Chats inbox</strong><span>Unread filters, favorites, read ticks, and search.</span></figcaption>
+          </figure>
+
+          <figure class="shot-item" role="group" aria-roledescription="slide" aria-label="4 of 6: Connect and invites">
+            <button type="button" class="shot-trigger" data-shot-open="3" aria-label="View Connect and invite codes screen">
+              <div class="phone-frame phone-sm">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="real-shot" src="assets/screenshots/coonect.jpg" alt="UnME Connect and invite codes screen" draggable="false" />
+                  <div class="shot-fallback ui-preview ui-connect">
+                    <div class="mock-connect-head">Connect</div>
+                    <div class="mock-mini-card">
+                      <small>Your invite code</small>
+                      <code class="mock-code">UNME-7K4M9P</code>
+                      <div class="mock-two-btns"><span>New code</span><span class="is-accent">Copy</span></div>
+                    </div>
+                    <div class="mock-mini-card">
+                      <small>Add by exact username</small>
+                      <div class="mock-line"></div>
+                    </div>
+                    <div class="mock-mini-card mock-req-row">
+                      <img src="assets/avatars/avatar_3.jpg" alt="" />
+                      <b>rohan</b>
+                      <span class="mock-accept">Accept</span>
+                    </div>
+                    <div class="mock-nav-bar"><span>Chats</span><span class="is-on">Connect</span></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <figcaption><strong>Connect &amp; invites</strong><span>Expiring invite codes or exact-handle requests.</span></figcaption>
+          </figure>
+
+          <figure class="shot-item" role="group" aria-roledescription="slide" aria-label="5 of 6: Custom avatars">
+            <button type="button" class="shot-trigger" data-shot-open="4" aria-label="View Display picture picker screen">
+              <div class="phone-frame phone-sm">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="real-shot" src="assets/screenshots/dp_change.jpg" alt="UnME Display picture picker screen" draggable="false" />
+                  <div class="shot-fallback ui-preview ui-settings">
+                    <div class="mock-connect-head">Display picture</div>
+                    <div class="mock-mini-card mock-profile-card">
+                      <img src="assets/avatars/avatar_5.jpg" alt="" />
+                      <div><b>Beats</b><small>Pick your avatar</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <figcaption><strong>Custom avatars</strong><span>Choose from built-in illustrated display pictures.</span></figcaption>
+          </figure>
+
+          <figure class="shot-item" role="group" aria-roledescription="slide" aria-label="6 of 6: Settings and control">
+            <button type="button" class="shot-trigger" data-shot-open="5" aria-label="View Settings and themes screen">
+              <div class="phone-frame phone-sm">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="real-shot" src="assets/screenshots/settings.jpg" alt="UnME Settings and themes screen" draggable="false" />
+                  <div class="shot-fallback ui-preview ui-settings">
+                    <div class="mock-connect-head">Settings</div>
+                    <div class="mock-mini-card mock-profile-card">
+                      <img src="assets/avatars/avatar_1.jpg" alt="" />
+                      <div><b>arjun</b><small>Tap picture to change</small></div>
+                    </div>
+                    <div class="mock-mini-card mock-swatches">
+                      <span class="sw sw-forest is-on">Forest</span>
+                      <span class="sw sw-midnight">Midnight</span>
+                      <span class="sw sw-daylight">Daylight</span>
+                    </div>
+                    <div class="mock-mini-card mock-menu">
+                      <span>Chat options</span>
+                      <span>Blocked users</span>
+                      <span>Privacy Policy</span>
+                      <span class="is-danger">Delete account</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <figcaption><strong>Settings &amp; control</strong><span>3 themes, encryption info, block list, and full erasure.</span></figcaption>
+          </figure>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-arrow carousel-next" id="carousel-next" aria-label="Next screen">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <div class="carousel-controls">
+            <span class="carousel-counter" id="carousel-counter" aria-live="polite">03 / 06</span>
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Choose screenshot">
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-slide-to="0" aria-label="Go to Sign in"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-slide-to="1" aria-label="Go to Create account"></button>
+              <button type="button" class="carousel-dot is-active" role="tab" aria-selected="true" data-slide-to="2" aria-label="Go to Chats inbox"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-slide-to="3" aria-label="Go to Connect and invites"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-slide-to="4" aria-label="Go to Custom avatars"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-slide-to="5" aria-label="Go to Settings and control"></button>
+            </div>
+            <button type="button" class="carousel-zoom" id="carousel-zoom" aria-label="Open full-screen preview">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+              <span>Inspect</span>
+            </button>
+          </div>
+        </div>
+        <p class="shots-note" id="shots-note" hidden>Real Android screenshots loaded.</p>
+      </div>
+    </section>
+
+    <!-- 4. Live E2EE Interactive Demo -->
+    <section class="section" id="encryption">
+      <div class="container demo-split">
+        <div class="demo-copy">
+          <h2>What Firestore actually sees</h2>
+          <p>
+            Before a message leaves your phone, UnME derives a shared secret using X25519 and HKDF-SHA256, then seals the text and quoted reply snippet with AES-256-GCM. Only the two devices holding the matching keys can read it.
+          </p>
+          <p class="muted-note">
+            Try it below. Your browser encrypts this sample message locally with Web Crypto AES-256-GCM&mdash;nothing is sent anywhere.
+          </p>
+        </div>
+
+        <div class="glass-card demo-box">
+          <label class="demo-label" for="enc-input">Type a private message</label>
+          <input id="enc-input" class="demo-input" type="text" maxlength="160" value="Meet me at the cafe at 6:30" autocomplete="off" />
+
+          <div class="demo-stage">
+            <div class="demo-stage-head">
+              <span>Stored in Cloud Firestore</span>
+              <span class="demo-tag">Ciphertext only</span>
+            </div>
+            <code class="cipher-out" id="cipher-out">Generating AES-256-GCM payload&hellip;</code>
+          </div>
+
+          <div class="demo-stage demo-stage-clear">
+            <div class="demo-stage-head">
+              <span>Decrypted on your friend&rsquo;s phone</span>
+              <span class="demo-tag demo-tag-accent">Local key</span>
+            </div>
+            <p class="plain-out" id="plain-out">Meet me at the cafe at 6:30</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Invite-only + Background Notifications -->
+    <section class="section section-alt">
+      <div class="container connect-split">
+        <div class="connect-visual">
+          <div class="glass-card notif-stack">
+            <div class="notif-item">
+              <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+              <div>
+                <strong>UnME</strong>
+                <span>New friend request</span>
+              </div>
+              <time>now</time>
+            </div>
+            <div class="notif-item">
+              <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+              <div>
+                <strong>UnME</strong>
+                <span>Friend request accepted</span>
+              </div>
+              <time>1m</time>
+            </div>
+            <div class="notif-item">
+              <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+              <div>
+                <strong>UnME</strong>
+                <span>New message</span>
+              </div>
+              <time>2m</time>
+            </div>
+          </div>
+
+          <div class="glass-card invite-demo">
+            <span class="invite-demo-label">Sample expiring invite code</span>
+            <div class="invite-demo-row">
+              <code id="sample-code">UNME-7K4M9P</code>
+              <button type="button" class="btn btn-primary btn-sm" id="copy-code-btn">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="connect-copy">
+          <h2>Connect only with people you choose</h2>
+          <p>
+            No contact uploads and no random DMs. Create a 7-day expiring invite code to share personally, or send a request using someone&rsquo;s exact handle. Removing or blocking a user stops messaging on both sides immediately.
+          </p>
+          <p>
+            A lightweight Android background service keeps delivery ticks and private alerts working even when the app is closed or swiped away&mdash;with zero content shown on your lockscreen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Disappearing Messages interactive preview -->
+    <section class="section">
+      <div class="container vanish-split">
+        <div class="vanish-copy">
+          <h2>Auto-deleting messages</h2>
+          <p>
+            Choose how long a message sticks around right from the top of every chat. Standard chats expire automatically within 24 hours. Switch to Burn mode for sensitive messages that are deleted from Firestore the moment your friend reads them and closes the chat.
+          </p>
+          <div class="mode-switch" role="group" aria-label="Message timer preview">
+            <button type="button" class="mode-btn is-active" data-mode="24h" aria-pressed="true">24h auto-delete</button>
+            <button type="button" class="mode-btn" data-mode="burn" aria-pressed="false">Burn after reading</button>
+          </div>
+        </div>
+
+        <div class="glass-card vanish-preview" id="vanish-preview" data-mode="24h">
+          <div class="vp-head">
+            <img src="assets/avatars/avatar_6.jpg" alt="" />
+            <div>
+              <strong>kiran</strong>
+              <span>Online</span>
+            </div>
+            <span class="vp-pill" id="vp-pill">24h</span>
+          </div>
+          <div class="vp-bubble vp-peer">Did you see the door code?</div>
+          <div class="vp-bubble vp-mine">
+            <span id="vp-msg">Sending it over&mdash;this clears automatically in 24 hours.</span>
+            <small id="vp-meta">Today &middot; Delivered &middot; Auto-deletes in 24h</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Three Themes Showcase -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three built-in themes</h2>
+          <p>Switch between Forest, Midnight, and Daylight right here to see the exact palettes used across the Android app.</p>
+        </div>
+
+        <div class="themes-row">
+          <button type="button" class="glass-card theme-tile is-active" data-set-theme="forest" aria-pressed="true">
+            <span class="swatch-ring swatch-forest" aria-hidden="true"></span>
+            <strong>Forest</strong>
+            <span>Emerald dark</span>
+          </button>
+          <button type="button" class="glass-card theme-tile" data-set-theme="midnight" aria-pressed="false">
+            <span class="swatch-ring swatch-midnight" aria-hidden="true"></span>
+            <strong>Midnight</strong>
+            <span>Ocean dark</span>
+          </button>
+          <button type="button" class="glass-card theme-tile" data-set-theme="daylight" aria-pressed="false">
+            <span class="swatch-ring swatch-daylight" aria-hidden="true"></span>
+            <strong>Daylight</strong>
+            <span>Clean light</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Install & Get Started -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>Install UnME and start chatting</h2>
+          <p>Four quick steps to set up UnME on any Android phone.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="glass-card install-step">
+            <span class="step-num">1</span>
+            <h3>Download the APK</h3>
+            <p>Grab the latest <code>UnME-test.apk</code> from your invite link or GitHub Releases on your Android device.</p>
+          </div>
+          <div class="glass-card install-step">
+            <span class="step-num">2</span>
+            <h3>Allow &amp; install</h3>
+            <p>Tap the downloaded file. If Android prompts you, allow installs from your browser or Files app, then tap Install.</p>
+          </div>
+          <div class="glass-card install-step">
+            <span class="step-num">3</span>
+            <h3>Sign in &amp; pick a handle</h3>
+            <p>Sign up with email and password or Continue with Google, then claim a unique handle (3&ndash;24 lowercase letters, digits, or _).</p>
+          </div>
+          <div class="glass-card install-step">
+            <span class="step-num">4</span>
+            <h3>Connect a friend</h3>
+            <p>Open the Connect tab to generate an invite code or send a request using a friend&rsquo;s exact handle. Once accepted, chat privately.</p>
+          </div>
+        </div>
+
+        <div class="download-band glass-card">
+          <div>
+            <h3>Ready to try UnME?</h3>
+            <p>Replace the download button URL in <code>index.html</code> with your GitHub Release link to publish one-tap installs.</p>
+          </div>
+          <a class="btn btn-primary" id="download-apk-btn" href="https://github.com/BabaVangalapudi" target="_blank" rel="noopener noreferrer">
+            <span>Download Android APK</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Do I still get notifications when the app is closed?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Yes. UnME runs a quiet Android background sync service that marks incoming messages as delivered and sends private alerts for new messages, friend requests, and accepted requests even when the app is swiped away. On phones with aggressive battery saving, set UnME&rsquo;s battery mode to Unrestricted and avoid Force stop.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can strangers find my email or username?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>No. There is no public user list or search directory. Your email is handled only by Firebase Authentication and never written to Firestore. People can only reach you if they have your expiring invite code or your exact handle.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What happens when I delete my account?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>From Settings &rarr; Delete account, UnME permanently erases your Firebase login, profile, handle, invite codes, friend links on both sides, requests, block list, presence status, every direct message sent or received, and all local encryption keys.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Is there an iPhone / iOS version?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>UnME is currently built and tested for Android. You can install the signed APK directly on Android devices.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Are there any ads, trackers, or subscriptions?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>No. UnME includes zero ads, zero analytics SDKs, and zero location tracking. Your theme, avatar selection, and encryption keys stay on your device.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+        <span>UnME &mdash; Private chats. Invite only.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-open-legal="terms">Terms &amp; Conditions</button>
+        <button type="button" class="link-btn" data-open-legal="privacy">Privacy Policy</button>
+        <a href="#install">Install</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot lightbox -->
+  <div class="modal-backdrop" id="shot-modal" role="dialog" aria-modal="true" aria-labelledby="shot-modal-title" hidden>
+    <div class="modal-panel glass-card">
+      <div class="modal-head">
+        <h3 id="shot-modal-title">Screen preview</h3>
+        <button type="button" class="icon-close" id="shot-modal-close" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="modal-body" id="shot-modal-body"></div>
+      <div class="modal-nav">
+        <button type="button" class="btn btn-secondary btn-sm" id="shot-prev">&larr; Previous</button>
+        <span id="shot-counter" class="muted-note">1 / 6</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="shot-next">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal modal -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="modal-panel glass-card modal-legal">
+      <div class="modal-head">
+        <h3 id="legal-modal-title">Privacy Policy</h3>
+        <button type="button" class="icon-close" id="legal-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="legal-body" id="legal-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
