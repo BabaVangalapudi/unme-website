@@ -1,31 +1,30 @@
 # UnME Promotional Website
 
-Standalone static promotional website for **UnME** (private, invite-only, end-to-end encrypted Android chat). No build step or framework required.
+Next.js (App Router + TypeScript) promotional website for **UnME** — private, invite-only, end-to-end encrypted Android chat. Ready for one-click deployment on Vercel.
 
-## Folder location
-Created outside the `chatapp` repository at:
-`c:\Users\Baba Vangalapudi\OneDrive\Desktop\unme-website`
+## Project structure
+- `src/app/` — Next.js App Router (`layout.tsx`, `page.tsx`, `globals.css`, `icon.svg`)
+- `src/components/` — Modular client components (`SiteHeader`, `ScreenshotCarousel`, `EncryptionDemo`, `VanishPreview`, `LegalModal`, `UnmeLanding`)
+- `src/data/content.ts` — Screenshot list, FAQs, legal text, invite sample, and APK download URL
+- `public/assets/` — App fonts, avatars, favicon, and real Android screenshots
 
-## Adding your real mobile screenshots
-Drop portrait PNG screenshots into `assets/screenshots/` using these filenames:
-- `hero.png` — Hero showcase phone
-- `screen-1.png` — Sign in & Create account
-- `screen-2.png` — Chats inbox
-- `screen-3.png` — Connect & Invite codes
-- `screen-4.png` — Encrypted chat room
-- `screen-5.png` — Settings & Themes
+## Run locally
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:3000.
 
-Until you add them, the website displays matching interactive UI mockups using the app's real fonts, theme colors, and avatars.
-
-## Linking your APK download
-Open `index.html`, find `id="download-apk-btn"`, and replace the `href` with your real GitHub Release APK link (e.g. `https://github.com/BabaVangalapudi/<repo>/releases/latest/download/UnME-test.apk`) or direct download URL.
-
-## Preview locally
-Open `index.html` directly in your browser, or run:
-```powershell
-npx --yes serve .
+## Production build
+```bash
+npm run build
+npm run start
 ```
 
-## Free hosting options
-- **GitHub Pages** — push this folder to a separate public repo and enable Pages from `main`.
-- **Netlify / Vercel / Cloudflare Pages** — drag-and-drop this folder or connect its GitHub repo (build command: none, output directory: `.`).
+## Updating the APK download link
+Open `src/data/content.ts` and update `DOWNLOAD_APK_URL` with your GitHub Release APK link (e.g. `https://github.com/BabaVangalapudi/<repo>/releases/latest/download/UnME-test.apk`).
+
+## Deploy to Vercel
+1. Push this repo to GitHub.
+2. Import the repo at [vercel.com/new](https://vercel.com/new).
+3. Vercel automatically detects **Next.js** — keep the default build settings and click **Deploy**.
